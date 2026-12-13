@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton cadeau de Noël</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:repeating-conic-gradient(from 0deg at 50% 40%,#8fd8ff 0 10deg,#b9e8ff 10deg 20deg) fixed #8fd8ff;color:#3b1650;font-family:Fredoka,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:430px;margin:auto;padding:12px 18px 60px}
+h1{font-size:2.3rem;margin:.4em 0;line-height:1.1;text-shadow:3px 3px 0 #fff}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.st{border:5px solid #fff;border-radius:22px;box-shadow:5px 6px 0 #3b1650;margin:16px auto;animation:wob 1.2s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-4deg)}to{transform:rotate(4deg) scale(1.03)}}
+.band{overflow:hidden;white-space:nowrap;background:#fff27a;border-block:4px solid #3b1650;font-weight:700;padding:6px 0}
+#piste{display:flex;width:max-content;animation:run linear infinite}
+#piste span{flex:none;white-space:pre}
+@keyframes run{to{transform:translateX(-50%)}}
+.fall{position:fixed;top:-50px;font-size:1.8rem;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#reveal[hidden],#fin[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+body.nuit{background:radial-gradient(#fff 1.5px,transparent 2px) 0 0/47px 53px,radial-gradient(#fff27a 2px,transparent 3px) 20px 30px/89px 97px,linear-gradient(#1b1145,#4b2a8a) fixed #1b1145;color:#fff}
+.nuit h1{text-shadow:3px 3px 0 #8f6bff}
+.nuit .band,.nuit #pack,.nuit #card,.nuit .mini,.nuit .big{color:#3b1650}
+.nuit #card .dos{color:#fff}
+.nuit #reveal p{text-shadow:0 0 6px #1b1145,0 0 3px #1b1145}
+</style>
+<style>
+.miam{font-size:.85em}
+.devant b{text-align:center;line-height:1.15}
+#card.legende .devant{background:linear-gradient(#fff27a,#fff27a) padding-box,linear-gradient(120deg,#ff6ad5,#8ef0ff,#9dffc4,#fff27a,#c9b6ff,#ff6ad5) border-box;border:10px solid transparent;background-size:100% 100%,300% 300%;animation:holo 2s linear infinite alternate}
+.teaser{display:flex;height:100%;align-items:center;justify-content:center;font-size:2.2rem;font-weight:700;color:#fff}
+</style>
+<style>
+#card .devant{padding:0 12px;gap:0;justify-content:flex-start}
+.haut{flex:0 0 66.666%;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:12px;box-sizing:border-box}
+.devant .haut img{flex:1;min-height:0;height:0}
+.bas{flex:1;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.3rem;font-weight:700;line-height:1.25}
+</style>
+<style>
+div#sus{padding:0}
+#sus img{--k:.4;box-sizing:border-box;width:calc(var(--k)*min(100vw,75vh));height:auto;transition:width .2s}
+#sus #choix{--k:1;transition:none}
+</style>
+<style>
+body{min-height:100vh}
+.mini img[src*="cowboys"]{object-fit:contain}
+body.nuit{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#titre .gros{font-size:1.7em}
+#titre{font-size:min(5.9vw,1.6rem);white-space:nowrap;line-height:1.25}
+#card{height:clamp(440px,68vh,500px)}
+#card .devant .haut img{object-fit:cover}
+#card .devant .haut img[src*="cowboys"]{object-fit:contain;background:transparent}
+</style>
+<style>
+#intro img.st{width:auto;max-width:100%;max-height:max(180px,calc(100vh - 340px));max-height:max(180px,calc(100svh - 340px));margin:8px auto 12px}
+#intro .big{margin:8px auto}
+#titre{margin:.2em 0}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"><div id="piste"></div></div>
+<main>
+<style>
+.big{display:block;margin:14px auto;padding:16px 28px;font-size:1.5rem;font-weight:700;background:#fff27a;border:4px solid #3b1650;border-radius:99px;box-shadow:5px 5px 0 #3b1650}
+#no{position:relative;font-size:1rem;background:#fff;padding:8px 16px;border:3px solid #3b1650;border-radius:99px;transition:transform .2s}
+</style>
+<section id="intro">
+<h1 id="titre"><span class="gros">STOP.</span><br>Le cadeau commence tout juste<br><span class="gros">👀</span></h1>
+<img class="st" src="img/cowboys.webp" alt="Trois chatons qui dansent">
+<button class="big" id="yes">OUVRIR 🎁</button>
+<button id="no">non merci</button>
+</section>
+
+<style>
+#reveal h1{font-size:2rem}
+#pack{display:block;width:min(72vw,270px);aspect-ratio:5/7;margin:20px auto;padding:0;position:relative;overflow:hidden;border:5px solid #3b1650;border-radius:18px;background:linear-gradient(125deg,#8ef0ff,#c9b6ff 30%,#fff27a 55%,#9dffc4 75%,#c9b6ff);background-size:250% 250%;box-shadow:8px 8px 0 #3b1650;animation:holo 3s linear infinite alternate,wob 1.2s ease-in-out infinite alternate}
+@keyframes holo{to{background-position:100% 100%}}
+#pack:before,#pack:after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#3b1650 0 4px,transparent 4px 12px)}
+#pack:before{top:0}#pack:after{bottom:0}
+#pack b{display:block;font-size:1.9rem;line-height:1.1}#pack i{display:block;font-size:4.5rem;font-style:normal}
+#pack.tear{animation:tear .7s forwards}
+@keyframes tear{30%{transform:rotate(-8deg) scale(1.1)}55%{transform:rotate(8deg) scale(1.15)}100%{transform:scale(1.8);opacity:0}}
+#card{display:block;width:min(80vw,300px);height:430px;margin:12px auto;padding:0;background:none;border:0;perspective:900px;animation:arrive .45s}
+@keyframes arrive{from{transform:translateY(70px) rotate(12deg);opacity:0}}
+.inner{display:block;position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+#card.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid #3b1650;border-radius:20px;box-shadow:6px 6px 0 #3b1650}
+.dos{background:repeating-linear-gradient(45deg,#8f6bff 0 18px,#7a55ee 18px 36px);color:#fff;font-size:5rem}
+.devant{transform:rotateY(180deg);background:var(--fond,#b8f3ff)}
+.devant b{font-size:1.3rem}.devant small{font-weight:700;background:#fff;border-radius:99px;padding:2px 12px}
+.devant img{width:100%;height:225px;object-fit:contain;border-radius:12px;background:#fff}
+.devant img[src$=".jpg"]{background:#e5e5e5}
+#compte{font-weight:700}
+#album{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#fff27a;border:3px solid #3b1650;border-radius:14px;padding:8px;font-weight:700}
+.mini img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+#reveal [hidden]{display:none}
+</style>
+<section id="reveal" hidden>
+<h1>SURPRIIIISE 🎉</h1>
+<div id="avant">
+<img class="st" src="img/eponge.webp" alt="GIF de surprise joyeuse">
+<p><b>Un booster rien que pour toi.</b><br>Touche-le pour le déchirer.</p>
+<button id="pack"><b>BOOSTER<br>CHATONS</b><i>😼</i>édition limitée</button>
+</div>
+<div id="jeu" hidden>
+<button id="card"></button>
+<p id="aide"></p>
+</div>
+<div id="fin" hidden>
+<h1>Collection complète 🏆</h1>
+<div id="album"></div>
+<img class="st" src="img/love.webp" alt="GIF je t'aime">
+<img class="st" src="img/patrick.webp" alt="GIF attendri">
+<p>Signé : ton petit caca</p>
+<button class="big" id="again">Recommencer 🔁</button>
+</div>
+</section>
+<style>
+#sus{position:fixed;inset:0;overflow:auto;z-index:20;background:#3b1650ee;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#sus[hidden]{display:none}
+#sus [hidden]{display:none}
+#sus img{margin-bottom:24px;border-radius:20px;border:5px solid #fff}
+#sus p{font-size:1.8rem;font-weight:700}
+#sus .big{color:#3b1650}
+</style>
+<div id="sus" hidden><img id="fry" src="img/fry.webp" alt="Personnage au regard soupçonneux"><img id="choix" src="img/choix.webp" alt="Meme : ain't got no choice" hidden><button class="big" id="no2">non merci</button></div>
+</main>
+<script>
+const bons=[
+["diva","💄 Rouge à lèvres",'<i class="miam">Miam</i>',"★ Iconique","#ffd0e8"],
+["noeud","👁️ Mascara","Pour tes petits yeux de chat","★★ Trop mimi","#e2d6ff"],
+["pissenlit","🌸 Fard à joues","Le fameux <i>« rouge »</i>","★★★ Rare","#ffd9d0"],
+["cowboys","💅 Ongles n°1","Let's go baddie","★★★★ Épique","#b8f3ff"],
+["slay","👑 Ongles n°2","Sa Majesté choisit, l'esclave obéit","👑 Royale","#fff27a"],
+["sourire","🏰 Sortie Disney en 2027, quand tu veux","Sprout Mountain, c'est parti !","🌟 LÉGENDAIRE 🌟","#fff27a"]];
+const src=b=>'img/'+b[0]+(b[0]=='slay'?'.jpg':'.webp');
+const $=id=>document.getElementById(id);
+const melange=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const liste=['MIAOU','SLAY','CADEAU','PROUT','CACA','PIPI','CHATON','BÉBÉ'];
+const mots=[0,1].flatMap(()=>melange([...liste]));
+const emojis=melange(['🚨','😼','✨','🎀','🔥','👑','🐾','😹','🦄','🍓','🌈','👀','🛸','🧃']);
+const ruban=mots.map((m,i)=>m+' '+emojis[i%emojis.length]+' ').join('');
+$('piste').innerHTML='<span></span><span></span>';
+[...$('piste').children].forEach(e=>e.textContent=ruban);
+$('piste').style.animationDuration=ruban.length/6+'s';
+function rain(n,set){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fall';s.textContent=set[i%set.length];
+s.style.left=Math.random()*92+'vw';s.style.animationDuration=2+Math.random()*3+'s';s.style.animationDelay=Math.random()/2+'s';
+s.onanimationend=()=>s.remove();document.body.appendChild(s);}}
+let tries=0,n=0,occupe=false,teaser=false;
+function carte(){
+const b=bons[n],c=$('card');
+c.className=n==bons.length-1?'legende':'';c.style.animation='none';c.offsetWidth;c.style.animation='';
+c.innerHTML='<span class="inner"><span class="face dos">🐾</span><span class="face devant" style="--fond:'+b[4]+'"><span class="haut"><small>'+b[3]+'</small><b>'+b[1]+'</b><img src="'+src(b)+'" alt=""></span><span class="bas"><span>'+b[2]+'</span></span></span></span>';
+$('aide').textContent='Touche pour retourner';
+}
+const ouvrir=()=>{if(occupe)return;occupe=true;$('pack').classList.add('tear');rain(30,['✨','⭐','🐾']);
+setTimeout(()=>{$('avant').hidden=true;$('jeu').hidden=false;carte();scrollTo(0,0);occupe=false},700)};
+const avancer=()=>{
+if(occupe)return;const c=$('card');
+if(!c.classList.contains('open')&&!c.querySelector('.teaser')){c.classList.add('open');occupe=true;setTimeout(()=>occupe=false,700);
+rain(n==5?60:12,n==5?['🎆','🎇','🏰','⭐']:['✨','🐾']);if(n==5){setTimeout(()=>rain(40,['🎆','🎇','✨']),1200);setTimeout(()=>rain(40,['🎆','🏰','⭐']),2400)}$('aide').textContent=n<4?'Touche pour la carte suivante':n==4?'Touche pour continuer':'Touche pour voir ta collection';return}
+if(n==bons.length-2&&!teaser){teaser=true;c.className='';c.innerHTML='<span class="teaser">C\'est tout…<br>ou pas 👀</span>';$('aide').textContent='Touche encore';occupe=true;setTimeout(()=>occupe=false,900);return}
+if(++n<bons.length){carte();return}
+$('jeu').hidden=true;$('fin').hidden=false;scrollTo(0,0);
+$('album').innerHTML=bons.map(b=>'<div class="mini"><img src="'+src(b)+'" alt="">'+b[1]+'</div>').join('');
+rain(50,['🎉','⭐','👑']);
+};
+$('choix').decode().catch(()=>{});
+$('no').onclick=()=>{$('sus').hidden=false};
+$('no2').onclick=()=>{
+if(tries<3){tries++;$('fry').style.setProperty('--k',.4+.2*tries);return}
+$('fry').hidden=true;$('choix').hidden=false;$('no2').hidden=true;
+let fini=false;
+const suite=()=>{if(fini)return;fini=true;clearTimeout(auto);$('sus').hidden=true;$('yes').click()};
+const auto=setTimeout(suite,5000);
+setTimeout(()=>{$('sus').onclick=suite},300)};
+let arrivee=0;
+document.addEventListener('click',()=>{
+if($('reveal').hidden||Date.now()-arrivee<600)return;
+if(!$('avant').hidden)ouvrir();else if(!$('jeu').hidden)avancer();
+});
+$('yes').onclick=()=>{arrivee=Date.now();$('intro').remove();document.body.classList.add('nuit');$('reveal').hidden=false;scrollTo(0,0);rain(60,['🎉','⭐','😻','🐾','👑'])};
+$('again').onclick=()=>location.reload();
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+setInterval(()=>rain(1,['🐾','🌈','🍓','✨']),600);
+</script>
+</body>
+</html>
