@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Ton cadeau de Noël</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,20 @@ body.nuit{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #intro img.st{width:auto;max-width:100%;max-height:max(180px,calc(100vh - 340px));max-height:max(180px,calc(100svh - 340px));margin:8px auto 12px}
 #intro .big{margin:8px auto}
 #titre{margin:.2em 0}
+</style>
+<style>
+html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+main{box-sizing:border-box;width:100%;overflow-x:clip}
+.st{max-width:calc(100% - 28px)}
+@keyframes wob{from{transform:rotate(-3deg)}to{transform:rotate(3deg) scale(1.01)}}
+#intro img.st{max-height:max(150px,calc(100svh - 400px));max-height:max(150px,calc(100dvh - 400px))}
+#sus{height:100vh;height:100dvh}
+</style>
+<style>
+#avant img.st{width:auto;max-height:max(110px,calc(100dvh - 640px));margin:6px auto}
+#pack{width:min(48vw,185px);margin:10px auto;font-size:.9rem}
+#reveal h1{margin:.2em 0}
 </style>
 </head>
 <body>
